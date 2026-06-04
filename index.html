@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kriaa Service — Web Development</title>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+      padding: var(--nav-h) var(--section-px) 0;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% -10%, rgba(201,168,76,0.10) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 90% 80%, rgba(201,168,76,0.06) 0%, transparent 60%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: var(--max-w); margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      padding: 80px 0 60px;
+    }
+    .hero-eyebrow { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.8rem; }
+    .hero-eyebrow-line { width: 32px; height: 1px; background: var(--gold); }
+    .hero-eyebrow-text {
+      font-size: 0.62rem; font-weight: 700; letter-spacing: 0.28em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero-title {
+      font-family: var(--font-display); font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 600; letter-spacing: 0.04em; line-height: 1.05;
+      color: var(--white); margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-family: var(--font-serif); font-style: italic;
+      color: var(--gold); font-weight: 300; font-size: 1.1em;
+    }
+    .hero-sub {
+      font-size: 0.92rem; color: var(--muted2); line-height: 1.9;
+      max-width: 440px; margin-bottom: 2.8rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+    .hero-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .hero-stat {}
+    .hero-stat-num {
+      font-family: var(--font-display); font-size: 2.2rem; color: var(--gold);
+      letter-spacing: 0.02em; line-height: 1;
+    }
+    .hero-stat-label { font-size: 0.65rem; color: var(--muted); letter-spacing: 0.15em; text-transform: uppercase; margin-top: 0.3rem; }
+    .hero-stat-sep { width: 1px; background: var(--border); align-self: stretch; }
+
+    /* Hero right — decorative */
+    .hero-visual {
+      position: relative; height: 480px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-logo-wrap {
+      position: relative; z-index: 2;
+      width: 340px; height: 340px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-logo-wrap img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 40px rgba(201,168,76,0.4)); }
+    .ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid var(--gold-border);
+    }
+    .ring-1 { width: 380px; height: 380px; animation: spin 25s linear infinite; }
+    .ring-1::before {
+      content: ''; position: absolute; top: -4px; left: 50%; transform: translateX(-50%);
+      width: 8px; height: 8px; background: var(--gold); border-radius: 50%;
+      box-shadow: 0 0 16px var(--gold);
+    }
+    .ring-2 { width: 460px; height: 460px; border-color: rgba(201,168,76,0.1); animation: spin 40s linear infinite reverse; }
+    @keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    .glow-center {
+      position: absolute; width: 300px; height: 300px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.1) 0%, transparent 70%);
+    }
+
+    /* ── SERVICES PREVIEW ── */
+    #services-preview {
+      background: var(--black2); padding: 80px var(--section-px);
+      border-top: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .services-preview-inner { max-width: var(--max-w); margin: 0 auto; }
+    .services-strip { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .service-strip-item {
+      padding: 2.5rem 2rem; border-right: 1px solid var(--border);
+      transition: background 0.4s;
+      display: flex; flex-direction: column; gap: 1rem;
+    }
+    .service-strip-item:last-child { border-right: none; }
+    .service-strip-item:hover { background: var(--gold-faint); }
+    .service-strip-num {
+      font-family: var(--font-display); font-size: 0.65rem;
+      color: var(--gold); letter-spacing: 0.2em;
+    }
+    .service-strip-icon { width: 44px; height: 44px; }
+    .service-strip-icon svg { width: 100%; height: 100%; color: var(--gold); }
+    .service-strip-item h3 {
+      font-family: var(--font-display); font-size: 1.1rem;
+      font-weight: 600; letter-spacing: 0.08em; color: var(--white);
+    }
+    .service-strip-item p { font-size: 0.84rem; color: var(--muted2); line-height: 1.8; }
+    .service-strip-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); text-decoration: none;
+      transition: gap 0.3s;
+    }
+    .service-strip-link:hover { gap: 0.8rem; }
+    .service-strip-link svg { width: 14px; height: 14px; }
+
+    /* ── WHY ── */
+    #why { background: var(--black); padding: 100px var(--section-px); }
+    .why-inner { max-width: var(--max-w); margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    .why-card {
+      padding: 1.8rem; background: var(--black3); border: 1px solid var(--border);
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .why-card:hover { border-color: var(--gold-border); transform: translateY(-4px); }
+    .why-card-icon { width: 36px; height: 36px; margin-bottom: 1rem; color: var(--gold); }
+    .why-card-icon svg { width: 100%; height: 100%; }
+    .why-card h4 { font-family: var(--font-display); font-size: 0.9rem; font-weight: 600; letter-spacing: 0.1em; margin-bottom: 0.6rem; color: var(--white); }
+    .why-card p { font-size: 0.82rem; color: var(--muted2); line-height: 1.8; }
+    .why-visual-side {
+      position: relative; background: var(--black3);
+      border: 1px solid var(--gold-border); padding: 3rem;
+      display: flex; flex-direction: column; gap: 2rem;
+    }
+    .why-visual-side::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .why-visual-stat { text-align: center; }
+    .why-visual-stat-num { font-family: var(--font-display); font-size: 3.5rem; color: var(--gold); letter-spacing: 0.02em; }
+    .why-visual-stat-label { font-size: 0.68rem; color: var(--muted); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.3rem; }
+    .why-sep { height: 1px; background: var(--border); }
+
+    /* ── PACKAGES PREVIEW ── */
+    #packages-prev { background: var(--black2); padding: 100px var(--section-px); border-top: 1px solid var(--gold-border); }
+    .packages-prev-inner { max-width: var(--max-w); margin: 0 auto; }
+    .packages-prev-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem; }
+    .packs-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .pack-prev-card {
+      background: var(--black3); border: 1px solid var(--border); padding: 2.5rem 2rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+    }
+    .pack-prev-card:hover { border-color: var(--gold-border); transform: translateY(-6px); box-shadow: 0 24px 60px rgba(0,0,0,0.6); }
+    .pack-prev-card.featured { border-color: var(--gold-dk); background: linear-gradient(160deg, rgba(201,168,76,0.07), var(--black3)); }
+    .pack-prev-card.featured::after {
+      content: 'MOST POPULAR'; position: absolute; top: 18px; right: -30px;
+      background: var(--gold); color: var(--black);
+      font-size: 0.55rem; font-weight: 800; letter-spacing: 0.15em;
+      padding: 0.3rem 2.8rem; transform: rotate(45deg);
+    }
+    .pack-tier { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .pack-name { font-family: var(--font-display); font-size: 1.6rem; color: var(--white); margin-bottom: 1rem; }
+    .pack-price { font-family: var(--font-display); font-size: 2.8rem; color: var(--gold); line-height: 1; }
+    .pack-price span { font-size: 1rem; color: var(--muted); font-family: var(--font-sans); font-weight: 300; }
+    .pack-desc { font-size: 0.82rem; color: var(--muted2); margin: 1rem 0 1.8rem; line-height: 1.8; }
+    .pack-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold); text-decoration: none;
+      border-bottom: 1px solid var(--gold-border); padding-bottom: 2px;
+      transition: gap 0.3s, border-color 0.3s;
+    }
+    .pack-link:hover { gap: 0.8rem; border-color: var(--gold); }
+    .pack-link svg { width: 14px; height: 14px; }
+
+    /* ── TESTIMONIALS ── */
+    #testi { background: var(--black); padding: 100px var(--section-px); }
+    .testi-inner { max-width: var(--max-w); margin: 0 auto; }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .testi-card {
+      background: var(--black3); border: 1px solid var(--border); padding: 2.5rem 2rem;
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .testi-card:hover { border-color: var(--gold-border); transform: translateY(-4px); }
+    .testi-stars { display: flex; gap: 3px; margin-bottom: 1.2rem; }
+    .testi-stars svg { width: 14px; height: 14px; color: var(--gold); }
+    .testi-quote-mark {
+      font-family: var(--font-serif); font-size: 4rem; color: var(--gold);
+      opacity: 0.2; line-height: 1; margin-bottom: 0.5rem;
+    }
+    .testi-text { font-size: 0.88rem; color: var(--muted2); line-height: 1.85; margin-bottom: 2rem; font-style: italic; font-family: var(--font-serif); font-size: 1rem; }
+    .testi-author { display: flex; align-items: center; gap: 1rem; }
+    .testi-avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--gold-faint); border: 1px solid var(--gold-border);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 0.9rem; color: var(--gold); font-weight: 600;
+      flex-shrink: 0;
+    }
+    .testi-name { font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700; color: var(--white); }
+    .testi-role { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── CTA BANNER ── */
+    #cta-banner {
+      background: var(--black2); border-top: 1px solid var(--gold-border); border-bottom: 1px solid var(--gold-border);
+      padding: 80px var(--section-px); text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-glow { position: absolute; width: 600px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%); pointer-events: none; }
+    .cta-inner { max-width: 640px; margin: 0 auto; position: relative; z-index: 1; }
+    .cta-inner h2 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin-bottom: 1rem; }
+    .cta-inner h2 em { font-family: var(--font-serif); font-style: italic; color: var(--gold); }
+    .cta-inner p { font-size: 0.92rem; color: var(--muted2); margin-bottom: 2.5rem; line-height: 1.8; }
+    .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .urgency-note {
+      margin-top: 1.5rem; font-size: 0.68rem; color: var(--muted);
+      letter-spacing: 0.12em; text-transform: uppercase;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .urgency-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: blink 1.5s infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    @media (max-width: 1000px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .services-strip { grid-template-columns: 1fr; }
+      .service-strip-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .why-inner { grid-template-columns: 1fr; }
+      .packs-strip { grid-template-columns: 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .why-grid { grid-template-columns: 1fr; }
+      .packages-prev-header { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="index.html"><img src="logo.png" alt="Kriaa Service"/></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="web-development.html">Web Dev</a></li>
+    <li><a href="sponsoring.html">Sponsoring</a></li>
+    <li><a href="bundles.html">Bundles</a></li>
+    <li><a href="portfolio.html">Portfolio</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="https://wa.me/96672771" target="_blank">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  <div class="burger" id="burger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text reveal">
+      <div class="hero-eyebrow">
+        <div class="hero-eyebrow-line"></div>
+        <span class="hero-eyebrow-text">Limited Slots — June 2025</span>
+      </div>
+      <h1 class="hero-title">
+        We Build Websites<br>
+        That <em>Sell</em> &amp;<br>
+        Promote Your Brand
+      </h1>
+      <p class="hero-sub">
+        Kriaa Service delivers premium web development and targeted digital campaigns — designed to convert visitors into loyal customers.
+      </p>
+      <div class="hero-actions">
+        <a href="https://wa.me/96672771" target="_blank" class="btn btn-gold">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Start on WhatsApp
+        </a>
+        <a href="web-development.html" class="btn btn-outline-gold">
+          View Packages
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span data-target="50" data-suffix="+">50+</span></div>
+          <div class="hero-stat-label">Projects Delivered</div>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span data-target="2" data-suffix="M+">2M+</span></div>
+          <div class="hero-stat-label">Views Generated</div>
+        </div>
+        <div class="hero-stat-sep"></div>
+        <div class="hero-stat">
+          <div class="hero-stat-num"><span data-target="100" data-suffix="%">100%</span></div>
+          <div class="hero-stat-label">Satisfaction Rate</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual reveal-right">
+      <div class="glow-center"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-1"></div>
+      <div class="hero-logo-wrap">
+        <img src="logo.png" alt="Kriaa Service"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES STRIP -->
+<section id="services-preview">
+  <div class="services-preview-inner">
+    <div class="services-strip">
+      <div class="service-strip-item reveal" data-delay="0">
+        <span class="service-strip-num">01</span>
+        <div class="service-strip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Web Development</h3>
+        <p>Modern, conversion-focused websites from landing pages to full e-commerce platforms with dashboards and multi-language support.</p>
+        <a class="service-strip-link" href="web-development.html">
+          Explore Packages
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="service-strip-item reveal" data-delay="150">
+        <span class="service-strip-num">02</span>
+        <div class="service-strip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <h3>Sponsoring &amp; Views</h3>
+        <p>Targeted content campaigns delivering 30K to 120K+ real views. Guaranteed reach with full performance reporting included.</p>
+        <a class="service-strip-link" href="sponsoring.html">
+          See View Packages
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="service-strip-item reveal" data-delay="300">
+        <span class="service-strip-num">03</span>
+        <div class="service-strip-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <h3>Full Marketing Bundles</h3>
+        <p>Website + Sponsoring + Video Editing in one powerful bundle. Designed for clothing brands, gyms, and product sellers ready to scale.</p>
+        <a class="service-strip-link" href="bundles.html">
+          See Bundles
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-inner inner">
+    <div class="reveal-left">
+      <div class="why-visual-side">
+        <div class="why-visual-stat">
+          <div class="why-visual-stat-num"><span data-target="48" data-suffix="H">48H</span></div>
+          <div class="why-visual-stat-label">Average Response Time</div>
+        </div>
+        <div class="why-sep"></div>
+        <div class="why-visual-stat">
+          <div class="why-visual-stat-num"><span data-target="5" data-suffix=" Days">5 Days</span></div>
+          <div class="why-visual-stat-label">Starter Pack Delivery</div>
+        </div>
+        <div class="why-sep"></div>
+        <div class="why-visual-stat">
+          <div class="why-visual-stat-num"><span data-target="2" data-suffix=" Months">2 Mo</span></div>
+          <div class="why-visual-stat-label">Max Support Included</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="section-eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Our Advantage</span>
+      </div>
+      <h2 class="section-title">Why Choose <em>Kriaa Service?</em></h2>
+      <div class="section-divider"></div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <h4>Fast Execution</h4>
+          <p>Clear milestones, on-time delivery. No endless back-and-forth. We move with urgency.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <h4>Premium UI/UX</h4>
+          <p>Every pixel is intentional. We craft interfaces that feel premium and convert visitors into buyers.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h4>Post-Sale Support</h4>
+          <p>We don't disappear after launch. Business and Pro packs include dedicated ongoing support.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          </div>
+          <h4>Ready to Sell</h4>
+          <p>Our solutions are engineered to generate revenue from day one, not just look good on a portfolio.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES PREVIEW -->
+<section id="packages-prev">
+  <div class="packages-prev-inner">
+    <div class="packages-prev-header">
+      <div class="reveal">
+        <div class="section-eyebrow"><div class="eyebrow-line"></div><span class="eyebrow-text">Web Development</span></div>
+        <h2 class="section-title">Our <em>Packages</em></h2>
+      </div>
+      <a href="web-development.html" class="btn btn-outline-gold reveal">
+        Full Comparison
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="packs-strip">
+      <div class="pack-prev-card reveal" data-delay="0">
+        <p class="pack-tier">Pack 01</p>
+        <h3 class="pack-name">Starter</h3>
+        <div class="pack-price">300 <span>dt</span></div>
+        <p class="pack-desc">A single stunning landing page with modern UI/UX, domain, and hosting included. Launch your presence fast.</p>
+        <a href="web-development.html#starter" class="pack-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="pack-prev-card featured reveal" data-delay="150">
+        <p class="pack-tier">Pack 02</p>
+        <h3 class="pack-name">Business</h3>
+        <div class="pack-price">600–1000 <span>dt</span></div>
+        <p class="pack-desc">3–6 pages, dashboard, client panel, cart, login system, multi-language, and 1 month support.</p>
+        <a href="web-development.html#business" class="pack-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="pack-prev-card reveal" data-delay="300">
+        <p class="pack-tier">Pack 03</p>
+        <h3 class="pack-name">Pro</h3>
+        <div class="pack-price">1000–1500 <span>dt</span></div>
+        <p class="pack-desc">6–9 pages, advanced calculator, full dashboard, 2 months support, and priority development.</p>
+        <a href="web-development.html#pro" class="pack-link">Order Now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testi">
+  <div class="testi-inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-eyebrow" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">Client Reviews</span><div class="eyebrow-line" style="background:linear-gradient(90deg,var(--gold),transparent);transform:rotate(180deg)"></div></div>
+      <h2 class="section-title">What Clients <em>Say</em></h2>
+      <div class="section-divider center"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal" data-delay="0">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">Kriaa Service built our clothing store in under a week. The design surpassed anything we'd seen locally. Our online sales launched with 40K views in the first month thanks to their sponsor campaign.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SA</div>
+          <div><div class="testi-name">Sara A.</div><div class="testi-role">Clothing Brand Owner, Tunis</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" data-delay="150">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">We took the Gym Pack and couldn't be happier. The website looks premium, and the views campaign brought us 50+ new members in the first two weeks. Support after launch was excellent.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">KM</div>
+          <div><div class="testi-name">Karim M.</div><div class="testi-role">Gym Owner, Sfax</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal" data-delay="300">
+        <div class="testi-stars">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <div class="testi-quote-mark">"</div>
+        <p class="testi-text">Chose the Pro Pack for our tech startup — dashboard, multilingual, advanced calculator. Everything was delivered perfectly on schedule. The team communicates precisely and understands what you need.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">RB</div>
+          <div><div class="testi-name">Rami B.</div><div class="testi-role">Startup Founder, Sousse</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section id="cta-banner">
+  <div class="cta-glow"></div>
+  <div class="cta-inner reveal">
+    <div class="section-eyebrow" style="justify-content:center;"><div class="eyebrow-line"></div><span class="eyebrow-text">Ready to Scale?</span><div class="eyebrow-line" style="transform:rotate(180deg)"></div></div>
+    <h2>Start Your Project <em>Today</em></h2>
+    <p>Limited project slots available each month. We only take 5 new web projects at a time to ensure premium quality for every client.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/96672771" target="_blank" class="btn btn-gold">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us Now
+      </a>
+      <a href="web-development.html" class="btn btn-outline-gold">View All Packages <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+    <div class="urgency-note">
+      <span class="urgency-dot"></span>
+      Only 5 web project slots per month — act fast
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <a class="footer-logo" href="index.html"><img src="logo.png" alt="Kriaa Service"/></a>
+    <p class="footer-copy">© 2025 Kriaa Service. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="web-development.html">Web Dev</a>
+      <a href="sponsoring.html">Sponsoring</a>
+      <a href="bundles.html">Bundles</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="about.html">About</a>
+      <a href="faq.html">FAQ</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<!-- WA FLOAT -->
+<a class="wa-float" href="https://wa.me/96672771" target="_blank" title="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="main.js"></script>
+</body>
+</html>
